@@ -2,14 +2,18 @@ import pygame
 
 pygame.init()
 
+#rechnen in der sekunde
+FPS = 60
+
 # 1. Fenster
 resolution = WIDTH, HEIGHT = (1024, 768)
 screen = pygame.display.set_mode(resolution)
+Clock = pygame.time.Clock()
 
 #Spieler anlegen
 w, h = 100, 100
-x = (WIDTH - w) / 2
-y = (HEIGHT - h) / 2
+x = (WIDTH - w) // 2
+y = (HEIGHT - h) // 2
 player = pygame.Rect(x, y, w, h)
 
 
@@ -24,9 +28,12 @@ while running:
             running = False
             
     # Rendering
-    screen.fill((0, 255, 0))
-    pygame.draw.rect(screen, (255, 126, 0), player)
+    screen.fill((255, 255, 255))
+    pygame.draw.rect(screen, (0, 0, 255), player)
     pygame.display.flip()
+    Clock.tick(FPS)
+
+bimbimbambam = bimbimbambam
 
 pygame.QUIT
     
